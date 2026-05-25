@@ -71,9 +71,10 @@ public class JuegosDAO {
 
 
 
-    public void listarTodos() {
+    public String listarTodos() {
 
         String sql = "SELECT * FROM juegos";
+        String resultado = "";
 
         try {
 
@@ -85,19 +86,20 @@ public class JuegosDAO {
             ResultSet rs = ps.executeQuery();
 
             while(rs.next()) {
+                resultado +=
 
-                System.out.println(
                         rs.getInt("id") + " - " +
                                 rs.getString("nombre") + " - " +
                                 rs.getString("genero") + " - " +
-                                rs.getDate("fecha_de_salida")
-                );
+                                rs.getDate("fecha_de_salida") + "\n";
+
             }
 
         } catch (Exception e) {
 
             e.printStackTrace();
         }
+        return resultado;
     }
 
     public void buscarjuego(int idBuscado) {
