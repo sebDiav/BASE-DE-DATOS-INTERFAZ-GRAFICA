@@ -1,4 +1,5 @@
 package dao;
+import java.util.Date;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -29,7 +30,7 @@ public class JuegosDAO {
 
 
 
-    public void ingresarJuego() {
+    public void ingresarJuego(String Nombre,String Genero, Date fecha_de_salida, int ventas, Double ganancias, int premios) {
 
         String sql = """
                 INSERT INTO juegos
@@ -45,23 +46,16 @@ public class JuegosDAO {
             PreparedStatement ps =
                     conn.prepareStatement(sql);
 
-            ps.setString(1, "Resident Evil Requiem");
-            ps.setString(2, "Survival Horror");
-
-            ps.setDate(
-                    3,
-                    java.sql.Date.valueOf("2026-03-27")
-            );
-
-            ps.setInt(4, 7000000);
-
-            ps.setDouble(5, 420000000);
-
-            ps.setInt(6, 4);
+            ps.setString(1,Nombre);
+            ps.setString(2,Genero);
+            ps.setDate(3,new java.sql.Date(fecha_de_salida.getTime()));
+            ps.setInt(4, ventas);
+            ps.setDouble(5, ganancias);
+            ps.setInt(6,premios);
 
             ps.executeUpdate();
 
-            System.out.println("Registro insertado ");
+            System.out.println("NUEVO JUEGO INGRESADO ");
 
         } catch (Exception e) {
 
@@ -87,10 +81,12 @@ public class JuegosDAO {
             while(rs.next()) {
                 System.out.println(
 
-                        rs.getInt("id") + " - " +
+                                rs.getInt("id") + " - " +
                                 rs.getString("nombre") + " - " +
                                 rs.getString("genero") + " - " +
-                                rs.getDate("fecha_de_salida"));
+                                rs.getDate("fecha_de_salida") + " - " + " VENTAS:  " +
+                                rs.getInt("ventas") + " - " + "GANANCIAS:  " +
+                                rs.getInt("ganancias" ) + " - " + " PREMIOS: " + rs.getInt("premios"));
 
             }
 
