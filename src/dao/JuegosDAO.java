@@ -5,6 +5,27 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 
 public class JuegosDAO {
+    public void actualizarventas (int idJuego, int nuevasVentas){
+        String sql = """
+                UPDATE juegos
+                SET ventas = ?
+                WHERE id= ?
+                """;
+        try {
+            Connection conn = Conexion.conectar();
+            PreparedStatement ps=
+                    conn.prepareStatement(sql);
+            ps.setInt(1, nuevasVentas);
+            ps.setInt(2, idJuego);
+            ps.executeUpdate();
+
+            System.out.println("ventas actualizadas");
+
+
+        } catch (Exception e){
+            e.printStackTrace();
+        }
+    }
 
 
 
@@ -40,7 +61,7 @@ public class JuegosDAO {
 
             ps.executeUpdate();
 
-            System.out.println("Registro insertado 🚀");
+            System.out.println("Registro insertado ");
 
         } catch (Exception e) {
 
@@ -99,6 +120,48 @@ public class JuegosDAO {
                 System.out.println("juego no encontrado");
             }
         } catch (Exception e) {
-        e.printStackTrace();}
+        e.printStackTrace();
+        }
     }
+    public void eliminarJuego(int idJuego) {
+
+        String sql = "DELETE FROM juegos WHERE id = ?";
+
+        try {
+
+            Connection conn = Conexion.conectar();
+
+            PreparedStatement ps =
+                    conn.prepareStatement(sql);
+
+            ps.setInt(1, idJuego);
+
+            ps.executeUpdate();
+
+            System.out.println("Juego eliminado");
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+        }
+      }
+      public void filtrargenero(String generoBuscado){
+        String sql = "SELECT * FROM juegos WHERE genero=?";
+        try {
+            Connection conn = Conexion.conectar();
+            PreparedStatement ps=
+                    conn.prepareStatement(sql);
+            ps.setString(1, generoBuscado);
+            ResultSet rs = ps.executeQuery();
+            System.out.print("\nJuegos encontrados:\n");
+            while(rs.next()){
+                System.out.println(
+                        rs.getInt("id") + " - " + rs.getString("nombre") + (" - ") +
+                        rs.getString("genero"));
+
+            }
+        }catch (Exception e) {
+            e.printStackTrace();
+      }
     }
+}
