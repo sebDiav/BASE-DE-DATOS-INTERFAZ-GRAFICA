@@ -6,15 +6,6 @@ import java.sql.SQLException;
 
 public class Conexion {
 
-    private static final String URL =
-            "jdbc:postgresql://ep-summer-shape-aqtm69gc-pooler.c-8.us-east-1.aws.neon.tech/neondb?sslmode=require";
-
-    private static final String USER =
-            "neondb_owner";
-
-    private static final String PASSWORD =
-            "npg_RQZhfyL4r0YK";
-
     public static Connection conectar() {
 
         Connection conn = null;
@@ -22,16 +13,16 @@ public class Conexion {
         try {
 
             conn = DriverManager.getConnection(
-                    URL,
-                    USER,
-                    PASSWORD
+                    Config.URL,
+                    Config.USER,
+                    Config.PASSWORD
             );
 
-            System.out.println("dao.Conexion exitosa");
+            System.out.println("Conexion exitosa");
 
         } catch (SQLException e) {
 
-            System.out.println("Error en la  conexion");
+            System.out.println("Error en la conexion");
 
             e.printStackTrace();
         }
